@@ -1,7 +1,7 @@
 package me.loongly.mods.lsdc.common.api.system;
 
-import org.lwjgl.opengl.GL11;
-import org.lwjgl.system.MemoryStack;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.renderpearl.api.device.DeviceInfo;
 
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
@@ -9,10 +9,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Collections;
 
-import oshi.ffm.SystemInfo;
 import oshi.hardware.CentralProcessor;
 import oshi.hardware.HardwareAbstractionLayer;
 import oshi.hardware.*;
+import oshi.spi.SystemInfoFactory;
+import oshi.spi.SystemInfoProvider;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -67,7 +68,7 @@ public class SystemAndGLInfo
 
     private boolean isMobileSoc = false;
 
-    private SystemInfo systemInfo = null;
+    private SystemInfoProvider systemInfo = null;
     private HardwareAbstractionLayer infoHardware = null;
     private CPUInfo cpuInfo = null;
     public CPUInfo getCpuInfo()
@@ -343,21 +344,24 @@ public class SystemAndGLInfo
 
     public String getGLVersion()
     {
-        String glInfo = "Unknown";
-        try (MemoryStack stack = MemoryStack.stackPush())
+        try
         {
-            // 获取OpenGL版本
-            String version = GL11.glGetString(GL11.GL_VERSION);
+            var device = RenderSystem.tryGetDevice();
+            if (device == null)
+            {
+                return "Unknown";
+            }
 
-            System.out.println("OpenGL Version: " + version);
-            glInfo = version;
+            DeviceInfo deviceInfo = device.getDeviceInfo();
+            String version = deviceInfo.backendName() + " " + deviceInfo.driverInfo().lines().findFirst().orElse("");
+            System.out.println("Graphics Version: " + version);
+            return version;
         }
         catch (Exception e)
         {
             e.printStackTrace();
             return "Unknown";
         }
-        return glInfo;
     }
 
     public String getOSName()
@@ -407,7 +411,7 @@ public class SystemAndGLInfo
 
     private SystemAndGLInfo(int i)//有参构造函数的参数仅仅为了和无参构造函数区分，除此之外无意义（有参构造函数不能在一瞬间初始化完成所有类内成员）
     {
-        systemInfo = new SystemInfo();
+        systemInfo = SystemInfoFactory.create();
         infoHardware = systemInfo.getHardware();
         CompletableFuture.runAsync(() ->
         {
@@ -433,7 +437,7 @@ public class SystemAndGLInfo
 
     private SystemAndGLInfo()
     {
-        systemInfo = new SystemInfo();
+        systemInfo = SystemInfoFactory.create();
         infoHardware = systemInfo.getHardware();
         CompletableFuture.runAsync(() ->
         {
