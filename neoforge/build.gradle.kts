@@ -1,6 +1,6 @@
 plugins {
     id("idea")
-    id("net.neoforged.moddev") version "2.0.141"
+    id("net.neoforged.moddev") version "2.0.151"
     id("java-library")
 }
 
@@ -10,6 +10,7 @@ val NEOFORGE_VERSION: String by rootProject.extra
 val MOD_VERSION: String by rootProject.extra
 
 val SODIUM_VERSION: String by rootProject.extra
+val OSHI_VERSION: String by rootProject.extra
 
 base {
     archivesName = "${rootProject.name}-neoforge"
@@ -90,6 +91,7 @@ tasks.test {
 
 dependencies {
     compileOnly(project(":common"))
+    compileOnly("com.github.oshi:oshi-core-ffm:$OSHI_VERSION")
     implementation("net.caffeinemc:sodium-neoforge-mod:$SODIUM_VERSION")
 }
 

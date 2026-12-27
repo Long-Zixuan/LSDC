@@ -43,7 +43,7 @@
     }
   },
   "depends": {
-    "minecraft": ">=26.1",
-    "sodium": ">=0.8.7"
+    "minecraft": ">=26.4 <26.5",
+    "sodium": ">=0.9.4"
   }
 }

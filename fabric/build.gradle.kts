@@ -1,7 +1,7 @@
 plugins {
     id("java")
     id("idea")
-    id("net.fabricmc.fabric-loom") version ("1.15.4")
+    id("net.fabricmc.fabric-loom") version ("1.20.2")
 }
 
 val MINECRAFT_VERSION: String by rootProject.extra
@@ -11,6 +11,7 @@ val FABRIC_API_VERSION: String by rootProject.extra
 val MOD_VERSION: String by rootProject.extra
 
 val SODIUM_VERSION: String by rootProject.extra
+val OSHI_VERSION: String by rootProject.extra
 
 base {
     archivesName.set("${rootProject.name}-fabric")
@@ -30,6 +31,7 @@ dependencies {
     addEmbeddedFabricModule("fabric-block-getter-api-v2")
     addEmbeddedFabricModule("fabric-rendering-v1")
     compileOnly(project(":common"))
+    compileOnly("com.github.oshi:oshi-core-ffm:$OSHI_VERSION")
     implementation("net.caffeinemc:sodium-fabric:$SODIUM_VERSION")
 
 }

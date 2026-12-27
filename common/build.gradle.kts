@@ -3,7 +3,7 @@ import net.fabricmc.loom.task.AbstractRemapJarTask
 plugins {
     id("java")
     id("idea")
-    id("net.fabricmc.fabric-loom") version "1.15.4"
+    id("net.fabricmc.fabric-loom") version "1.20.2"
 }
 
 val MINECRAFT_VERSION: String by rootProject.extra
@@ -12,6 +12,7 @@ val FABRIC_LOADER_VERSION: String by rootProject.extra
 val FABRIC_API_VERSION: String by rootProject.extra
 
 val SODIUM_VERSION: String by rootProject.extra
+val OSHI_VERSION: String by rootProject.extra
 
 // This trick hides common tasks in the IDEA list.
 tasks.configureEach {
@@ -34,7 +35,7 @@ dependencies {
     addDependentFabricModule("fabric-rendering-v1")
 
     implementation("net.caffeinemc:sodium-fabric:$SODIUM_VERSION")
-    compileOnly("com.github.oshi:oshi-core:6.4.0")
+    compileOnly("com.github.oshi:oshi-core-ffm:$OSHI_VERSION")
 }
 
 loom {

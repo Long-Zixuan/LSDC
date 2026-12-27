@@ -19,14 +19,14 @@ A minecraft mod can check you hardware and software
 [[dependencies.lsdc]]
 modId = "minecraft"
 type = "required"
-versionRange = "[26.1,)"
+versionRange = "[26.4,26.5)"
 ordering = "NONE"
 side = "CLIENT"
 
 [[dependencies.lsdc]]
 modId = "sodium"
 type = "required"
-versionRange = "[0.8.7,)"
+versionRange = "[0.9.4,)"
 ordering = "NONE"
 side = "CLIENT"
 

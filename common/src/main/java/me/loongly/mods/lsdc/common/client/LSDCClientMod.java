@@ -1,9 +1,12 @@
 package me.loongly.mods.lsdc.common.client;
 
+import com.mojang.blaze3d.Blaze3D;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import me.loongly.mods.lsdc.common.client.options.LSDCOptions;
+
+import java.net.URI;
 
 public class LSDCClientMod
 {
@@ -31,8 +34,7 @@ public class LSDCClientMod
 		if (chickCount == 10)
 		{
 			chickCount = 0;
-			net.minecraft.util.Util.getPlatform()
-					.openUri("https://github.com/Long-Zixuan");
+			Blaze3D.openUri(URI.create("https://github.com/Long-Zixuan"));
 		}
 	}
 }
